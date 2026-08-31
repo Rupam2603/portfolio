@@ -7,15 +7,26 @@
     <title>Rupam Das | Front-End Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- NAVIGATION -->
+    <!-- AMBIENT BACKGROUND GLOW (Animated behind the glass) -->
+    <div class="ambient-bg">
+        <div class="ambient-blob blob-1"></div>
+        <div class="ambient-blob blob-2"></div>
+        <div class="ambient-blob blob-3"></div>
+        <div class="ambient-blob blob-4"></div>
+    </div>
+
+    <!-- CURSOR FOLLOWER -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- FLOATING GLASS NAVBAR -->
     <nav id="navbar">
-        <div class="nav-inner">
+        <div class="nav-inner glass">
             <a href="#home" class="nav-logo">RD<span>.</span></a>
             <ul class="nav-links">
                 <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
@@ -24,7 +35,7 @@
                 <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
                 <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
             </ul>
-            <a href="mailto:dasrupam942@gmail.com" class="btn btn-sm">Hire Me</a>
+            <a href="mailto:dasrupam942@gmail.com" class="btn btn-sm btn-primary">Hire Me</a>
             <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
                 <span></span><span></span><span></span>
             </button>
@@ -32,7 +43,7 @@
     </nav>
 
     <!-- Mobile Menu -->
-    <div id="mobileMenu" class="mobile-menu">
+    <div id="mobileMenu" class="mobile-menu glass">
         <ul>
             <li><a href="#home" class="mob-link">Home</a></li>
             <li><a href="#about" class="mob-link">About</a></li>
@@ -42,14 +53,11 @@
         </ul>
     </div>
 
-    <!-- HERO -->
+    <!-- HERO SECTION -->
     <section id="home" class="hero">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
         <div class="hero-inner">
             <div class="hero-text reveal">
-                <div class="hero-badge">
+                <div class="hero-badge glass">
                     <span class="badge-dot"></span>
                     Available for Freelance
                 </div>
@@ -62,9 +70,9 @@
                 </p>
                 <div class="hero-actions">
                     <a href="#projects" class="btn btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
-                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                    <a href="#contact" class="btn btn-glass">Get In Touch</a>
                 </div>
-                <div class="hero-stats">
+                <div class="hero-stats glass">
                     <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Projects</span></div>
                     <div class="stat-divider"></div>
                     <div class="stat"><span class="stat-num">1+</span><span class="stat-label">Year Coding</span></div>
@@ -73,40 +81,39 @@
                 </div>
             </div>
             <div class="hero-photo reveal">
-                <div class="photo-ring">
-                    <div class="photo-glow"></div>
+                <div class="photo-ring glass">
                     <img src="Me.jpeg" alt="Rupam Das" class="photo-img">
                 </div>
-                <div class="float-badge float-tl"><i class="fab fa-react"></i> React</div>
-                <div class="float-badge float-tr"><i class="fab fa-python"></i> FastAPI</div>
-                <div class="float-badge float-br"><i class="fas fa-paint-brush"></i> UI/UX</div>
+                <div class="float-badge float-tl glass"><i class="fab fa-react"></i> React</div>
+                <div class="float-badge float-tr glass"><i class="fab fa-python"></i> FastAPI</div>
+                <div class="float-badge float-br glass"><i class="fas fa-paint-brush"></i> UI/UX</div>
             </div>
         </div>
-        <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+        <a href="#about" class="scroll-indicator glass" aria-label="Scroll down">
             <div class="scroll-dot"></div>
         </a>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section section-light">
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <span class="section-tag">Who I Am</span>
+                <span class="section-tag glass">Who I Am</span>
                 <h2 class="section-title">About Me</h2>
                 <p class="section-sub">A glimpse into my background, journey, and passion.</p>
             </div>
             <div class="about-grid">
-                <div class="about-bio reveal">
+                <div class="about-bio glass reveal">
                     <p class="about-text">I'm an <strong>Information Technology student</strong> at MCKV Institute of Engineering with a deep passion for crafting beautiful, high-performance web applications. I bridge the gap between <strong>aesthetics and functionality</strong>, drawing on my background in graphic design and branding.</p>
                     <p class="about-text">Whether architecting a distributed trading dashboard or building seamless e-commerce experiences, I obsess over clean, scalable code and exceptional user experiences.</p>
                     <div class="about-chips">
-                        <span class="chip"><i class="fas fa-map-marker-alt"></i> West Bengal, India</span>
-                        <span class="chip"><i class="fas fa-graduation-cap"></i> B.Tech IT &bull; 2023&ndash;2027</span>
-                        <span class="chip"><i class="fas fa-briefcase"></i> Open to Opportunities</span>
+                        <span class="chip glass"><i class="fas fa-map-marker-alt"></i> West Bengal, India</span>
+                        <span class="chip glass"><i class="fas fa-graduation-cap"></i> B.Tech IT &bull; 2023&ndash;2027</span>
+                        <span class="chip glass"><i class="fas fa-briefcase"></i> Open to Opportunities</span>
                     </div>
                 </div>
                 <div class="timeline reveal">
-                    <div class="timeline-item">
+                    <div class="timeline-item glass">
                         <div class="timeline-icon"><i class="fas fa-briefcase"></i></div>
                         <div class="timeline-body">
                             <h4>Front-End Developer Intern</h4>
@@ -114,7 +121,7 @@
                             <p>Developed and maintained responsive user interfaces, collaborating on modern web application features in a remote-first environment.</p>
                         </div>
                     </div>
-                    <div class="timeline-item">
+                    <div class="timeline-item glass">
                         <div class="timeline-icon"><i class="fas fa-pen-nib"></i></div>
                         <div class="timeline-body">
                             <h4>Founder &amp; Designer</h4>
@@ -122,7 +129,7 @@
                             <p>Led visual identity, event management branding, and digital content creation from the ground up.</p>
                         </div>
                     </div>
-                    <div class="timeline-item">
+                    <div class="timeline-item glass">
                         <div class="timeline-icon"><i class="fas fa-university"></i></div>
                         <div class="timeline-body">
                             <h4>B.Tech &ndash; Information Technology</h4>
@@ -135,16 +142,16 @@
         </div>
     </section>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section section-dark">
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <span class="section-tag">What I Know</span>
+                <span class="section-tag glass">What I Know</span>
                 <h2 class="section-title">Skills &amp; Tools</h2>
                 <p class="section-sub">Technologies I use to bring ideas to life.</p>
             </div>
             <div class="skills-grid">
-                <div class="skill-category reveal">
+                <div class="skill-category glass reveal">
                     <h3 class="skill-cat-title"><i class="fas fa-code"></i> Frontend</h3>
                     <div class="skill-bars">
                         <div class="skill-bar-item">
@@ -165,7 +172,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="skill-category reveal">
+                <div class="skill-category glass reveal">
                     <h3 class="skill-cat-title"><i class="fas fa-server"></i> Backend &amp; Tools</h3>
                     <div class="skill-bars">
                         <div class="skill-bar-item">
@@ -189,41 +196,41 @@
                             <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
                         </div>
                         <div class="skill-bar-item">
-                            <div class="skill-info"><span>UI/UX &amp; Canva</span></div>
+                            <div class="skill-info"><span>UI/UX &amp; Figma</span></div>
                             <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="tools-row reveal">
-                <span class="tool-pill"><i class="fab fa-html5"></i> HTML5</span>
-                <span class="tool-pill"><i class="fab fa-css3-alt"></i> CSS3</span>
-                <span class="tool-pill"><i class="fab fa-js"></i> JavaScript</span>
-                <span class="tool-pill"><i class="fab fa-react"></i> React</span>
-                <span class="tool-pill"><i class="fab fa-python"></i> Python</span>
-                <span class="tool-pill"><i class="fab fa-git-alt"></i> Git</span>
-                <span class="tool-pill"><i class="fas fa-terminal"></i> Claude Code</span>
-                <span class="tool-pill"><i class="fas fa-robot"></i> Gemini CLI</span>
-                <span class="tool-pill"><i class="fab fa-figma"></i> Figma</span>
-                <span class="tool-pill"><i class="fas fa-database"></i> REST APIs</span>
+                <span class="tool-pill glass"><i class="fab fa-html5"></i> HTML5</span>
+                <span class="tool-pill glass"><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span class="tool-pill glass"><i class="fab fa-js"></i> JavaScript</span>
+                <span class="tool-pill glass"><i class="fab fa-react"></i> React</span>
+                <span class="tool-pill glass"><i class="fab fa-python"></i> Python</span>
+                <span class="tool-pill glass"><i class="fab fa-git-alt"></i> Git</span>
+                <span class="tool-pill glass"><i class="fas fa-terminal"></i> Claude Code</span>
+                <span class="tool-pill glass"><i class="fas fa-robot"></i> Gemini CLI</span>
+                <span class="tool-pill glass"><i class="fab fa-figma"></i> Figma</span>
+                <span class="tool-pill glass"><i class="fas fa-database"></i> REST APIs</span>
             </div>
         </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section section-light">
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <span class="section-tag">What I've Built</span>
+                <span class="section-tag glass">What I've Built</span>
                 <h2 class="section-title">Featured Projects</h2>
                 <p class="section-sub">A selection of my best work &mdash; each built with care and attention to detail.</p>
             </div>
             <div class="projects-grid">
-                <article class="project-card reveal">
+                <article class="project-card glass reveal">
                     <div class="card-image">
                         <img src="p1.avif" alt="OmniTrade AI Dashboard" loading="lazy">
                         <div class="card-overlay">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn"><i class="fab fa-github"></i> Code</a>
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
                         </div>
                     </div>
                     <div class="card-body">
@@ -231,15 +238,15 @@
                         <h3 class="card-title">OmniTrade AI</h3>
                         <p class="card-desc">A distributed trading dashboard utilising temporal neural networks and multi-agent LLM reasoning, integrated with a FastAPI backend for real-time data streaming.</p>
                         <div class="card-tags">
-                            <span class="tag">FastAPI</span><span class="tag">AI/ML</span><span class="tag">Python</span>
+                            <span class="tag glass">FastAPI</span><span class="tag glass">AI/ML</span><span class="tag glass">Python</span>
                         </div>
                     </div>
                 </article>
-                <article class="project-card reveal">
+                <article class="project-card glass reveal">
                     <div class="card-image">
                         <img src="p2.jpg" alt="Amazon Frontend Clone" loading="lazy">
                         <div class="card-overlay">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn"><i class="fab fa-github"></i> Code</a>
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
                         </div>
                     </div>
                     <div class="card-body">
@@ -247,15 +254,15 @@
                         <h3 class="card-title">Amazon Frontend Clone</h3>
                         <p class="card-desc">A high-fidelity replica of the Amazon e-commerce interface showcasing complex responsive layouts, dynamic cart logic, and polished component architecture.</p>
                         <div class="card-tags">
-                            <span class="tag">React.js</span><span class="tag">Tailwind CSS</span>
+                            <span class="tag glass">React.js</span><span class="tag glass">Tailwind CSS</span>
                         </div>
                     </div>
                 </article>
-                <article class="project-card reveal">
+                <article class="project-card glass reveal">
                     <div class="card-image">
                         <img src="p3.webp" alt="Coding Ninjas Replica" loading="lazy">
                         <div class="card-overlay">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn"><i class="fab fa-github"></i> Code</a>
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
                         </div>
                     </div>
                     <div class="card-body">
@@ -263,7 +270,7 @@
                         <h3 class="card-title">Coding Ninjas Replica</h3>
                         <p class="card-desc">A meticulously crafted clone of the Coding Ninjas learning platform, focusing on modern UI design, interactive elements, and accessible component structure.</p>
                         <div class="card-tags">
-                            <span class="tag">React.js</span><span class="tag">Tailwind CSS</span>
+                            <span class="tag glass">React.js</span><span class="tag glass">Tailwind CSS</span>
                         </div>
                     </div>
                 </article>
@@ -271,17 +278,17 @@
         </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section section-dark">
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
         <div class="container">
             <div class="section-header reveal">
-                <span class="section-tag">Let's Talk</span>
+                <span class="section-tag glass">Let's Talk</span>
                 <h2 class="section-title">Get In Touch</h2>
                 <p class="section-sub">Have a project in mind? Drop me a message and I'll get back to you swiftly.</p>
             </div>
             <div class="contact-grid">
                 <div class="contact-info reveal">
-                    <div class="contact-card">
+                    <div class="contact-card glass">
                         <div class="contact-icon"><i class="fas fa-envelope"></i></div>
                         <div>
                             <h4>Email Me</h4>
@@ -289,14 +296,14 @@
                             <a href="mailto:dasrupam942@gmail.com">dasrupam942@gmail.com</a>
                         </div>
                     </div>
-                    <div class="contact-card">
+                    <div class="contact-card glass">
                         <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
                         <div>
                             <h4>Location</h4>
                             <p>West Bengal, India</p>
                         </div>
                     </div>
-                    <div class="contact-card">
+                    <div class="contact-card glass">
                         <div class="contact-icon"><i class="fas fa-clock"></i></div>
                         <div>
                             <h4>Response Time</h4>
@@ -306,28 +313,28 @@
                     <div class="social-row">
                         <span class="social-label">Find me on</span>
                         <div class="social-btns">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://linkedin.com/in/upam-das-aab111" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="social-btn glass" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://linkedin.com/in/upam-das-aab111" target="_blank" rel="noopener noreferrer" class="social-btn glass" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                         </div>
                     </div>
                 </div>
-                <div class="contact-form-wrap reveal">
+                <div class="contact-form-wrap glass reveal">
                     <form id="contactForm" novalidate>
                         <div class="form-group">
                             <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" placeholder="John Doe" required autocomplete="name">
+                            <input type="text" id="name" name="name" class="glass-input" placeholder="John Doe" required autocomplete="name">
                         </div>
                         <div class="form-group">
                             <label for="email">Your Email</label>
-                            <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email">
+                            <input type="email" id="email" name="email" class="glass-input" placeholder="john@example.com" required autocomplete="email">
                         </div>
                         <div class="form-group">
                             <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" placeholder="Project Collaboration">
+                            <input type="text" id="subject" name="subject" class="glass-input" placeholder="Project Collaboration">
                         </div>
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+                            <textarea id="message" name="message" class="glass-input" rows="5" placeholder="Tell me about your project..." required></textarea>
                         </div>
                         <button type="submit" id="submitBtn" class="btn btn-primary btn-full">
                             <span id="btnText">Send Message</span>
@@ -340,7 +347,7 @@
     </section>
 
     <!-- FOOTER -->
-    <footer class="footer">
+    <footer class="footer glass">
         <div class="footer-inner">
             <a href="#home" class="footer-logo">RD<span>.</span></a>
             <p class="footer-copy">Designed &amp; built with <i class="fas fa-heart footer-heart"></i> by Rupam Das &copy; 2026</p>
@@ -352,10 +359,12 @@
         </div>
     </footer>
 
-    <a href="#home" id="backToTop" class="back-to-top" aria-label="Back to top">
+    <!-- BACK TO TOP -->
+    <a href="#home" id="backToTop" class="back-to-top glass" aria-label="Back to top">
         <i class="fas fa-chevron-up"></i>
     </a>
 
     <script src="script.js"></script>
 </body>
 </html>
+

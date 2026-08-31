@@ -1,0 +1,1445 @@
+================================================================================
+FROSTED LIGHT ELEGANCE — GLASSMORPHISM PORTFOLIO CODE
+================================================================================
+Generated for: Rupam Das
+Design System: Apple-Style Frosted Light Glassmorphism + Dynamic Motion Effects
+Includes: HTML, CSS, and JS
+
+--------------------------------------------------------------------------------
+1. INDEX.HTML (Updated with Ambient Background & Glass Containers)
+--------------------------------------------------------------------------------
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rupam Das – Front-End Developer specialising in React, Next.js and FastAPI.">
+    <title>Rupam Das | Front-End Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AMBIENT BACKGROUND GLOW (Animated behind the glass) -->
+    <div class="ambient-bg">
+        <div class="ambient-blob blob-1"></div>
+        <div class="ambient-blob blob-2"></div>
+        <div class="ambient-blob blob-3"></div>
+        <div class="ambient-blob blob-4"></div>
+    </div>
+
+    <!-- CURSOR FOLLOWER -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- FLOATING GLASS NAVBAR -->
+    <nav id="navbar">
+        <div class="nav-inner glass">
+            <a href="#home" class="nav-logo">RD<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+            </ul>
+            <a href="mailto:dasrupam942@gmail.com" class="btn btn-sm btn-primary">Hire Me</a>
+            <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu glass">
+        <ul>
+            <li><a href="#home" class="mob-link">Home</a></li>
+            <li><a href="#about" class="mob-link">About</a></li>
+            <li><a href="#skills" class="mob-link">Skills</a></li>
+            <li><a href="#projects" class="mob-link">Projects</a></li>
+            <li><a href="#contact" class="mob-link">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-inner">
+            <div class="hero-text reveal">
+                <div class="hero-badge glass">
+                    <span class="badge-dot"></span>
+                    Available for Freelance
+                </div>
+                <h1 class="hero-heading">
+                    Hi, I'm <span class="gradient-text">Rupam Das</span><br>
+                    <span class="typed-wrapper">I build <span id="typed"></span><span class="cursor-blink">|</span></span>
+                </h1>
+                <p class="hero-sub">
+                    Front-End Developer &amp; UI/UX enthusiast crafting high-performance, pixel-perfect web experiences with React, Next.js, and FastAPI.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
+                    <a href="#contact" class="btn btn-glass">Get In Touch</a>
+                </div>
+                <div class="hero-stats glass">
+                    <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Projects</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-num">1+</span><span class="stat-label">Year Coding</span></div>
+                    <div class="stat-divider"></div>
+                    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Internships</span></div>
+                </div>
+            </div>
+            <div class="hero-photo reveal">
+                <div class="photo-ring glass">
+                    <img src="Me.jpeg" alt="Rupam Das" class="photo-img">
+                </div>
+                <div class="float-badge float-tl glass"><i class="fab fa-react"></i> React</div>
+                <div class="float-badge float-tr glass"><i class="fab fa-python"></i> FastAPI</div>
+                <div class="float-badge float-br glass"><i class="fas fa-paint-brush"></i> UI/UX</div>
+            </div>
+        </div>
+        <a href="#about" class="scroll-indicator glass" aria-label="Scroll down">
+            <div class="scroll-dot"></div>
+        </a>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag glass">Who I Am</span>
+                <h2 class="section-title">About Me</h2>
+                <p class="section-sub">A glimpse into my background, journey, and passion.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-bio glass reveal">
+                    <p class="about-text">I'm an <strong>Information Technology student</strong> at MCKV Institute of Engineering with a deep passion for crafting beautiful, high-performance web applications. I bridge the gap between <strong>aesthetics and functionality</strong>, drawing on my background in graphic design and branding.</p>
+                    <p class="about-text">Whether architecting a distributed trading dashboard or building seamless e-commerce experiences, I obsess over clean, scalable code and exceptional user experiences.</p>
+                    <div class="about-chips">
+                        <span class="chip glass"><i class="fas fa-map-marker-alt"></i> West Bengal, India</span>
+                        <span class="chip glass"><i class="fas fa-graduation-cap"></i> B.Tech IT &bull; 2023&ndash;2027</span>
+                        <span class="chip glass"><i class="fas fa-briefcase"></i> Open to Opportunities</span>
+                    </div>
+                </div>
+                <div class="timeline reveal">
+                    <div class="timeline-item glass">
+                        <div class="timeline-icon"><i class="fas fa-briefcase"></i></div>
+                        <div class="timeline-body">
+                            <h4>Front-End Developer Intern</h4>
+                            <span class="timeline-meta">QSkill &bull; Apr 2026 &ndash; May 2026</span>
+                            <p>Developed and maintained responsive user interfaces, collaborating on modern web application features in a remote-first environment.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item glass">
+                        <div class="timeline-icon"><i class="fas fa-pen-nib"></i></div>
+                        <div class="timeline-body">
+                            <h4>Founder &amp; Designer</h4>
+                            <span class="timeline-meta">Aarambh &ndash; The Beginnings &bull; Jan 2026 &ndash; Present</span>
+                            <p>Led visual identity, event management branding, and digital content creation from the ground up.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item glass">
+                        <div class="timeline-icon"><i class="fas fa-university"></i></div>
+                        <div class="timeline-body">
+                            <h4>B.Tech &ndash; Information Technology</h4>
+                            <span class="timeline-meta">MCKV Institute of Engineering &bull; 2023 &ndash; 2027</span>
+                            <p>Core focus on software engineering, data structures, and modern web technologies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag glass">What I Know</span>
+                <h2 class="section-title">Skills &amp; Tools</h2>
+                <p class="section-sub">Technologies I use to bring ideas to life.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-category glass reveal">
+                    <h3 class="skill-cat-title"><i class="fas fa-code"></i> Frontend</h3>
+                    <div class="skill-bars">
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>React.js</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>Next.js</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>Tailwind CSS</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>JavaScript (ES6+)</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-category glass reveal">
+                    <h3 class="skill-cat-title"><i class="fas fa-server"></i> Backend &amp; Tools</h3>
+                    <div class="skill-bars">
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>FastAPI</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>Python</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>Git &amp; GitHub</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>Claude Code</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>Gemini CLI</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info"><span>UI/UX &amp; Figma</span></div>
+                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tools-row reveal">
+                <span class="tool-pill glass"><i class="fab fa-html5"></i> HTML5</span>
+                <span class="tool-pill glass"><i class="fab fa-css3-alt"></i> CSS3</span>
+                <span class="tool-pill glass"><i class="fab fa-js"></i> JavaScript</span>
+                <span class="tool-pill glass"><i class="fab fa-react"></i> React</span>
+                <span class="tool-pill glass"><i class="fab fa-python"></i> Python</span>
+                <span class="tool-pill glass"><i class="fab fa-git-alt"></i> Git</span>
+                <span class="tool-pill glass"><i class="fas fa-terminal"></i> Claude Code</span>
+                <span class="tool-pill glass"><i class="fas fa-robot"></i> Gemini CLI</span>
+                <span class="tool-pill glass"><i class="fab fa-figma"></i> Figma</span>
+                <span class="tool-pill glass"><i class="fas fa-database"></i> REST APIs</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag glass">What I've Built</span>
+                <h2 class="section-title">Featured Projects</h2>
+                <p class="section-sub">A selection of my best work &mdash; each built with care and attention to detail.</p>
+            </div>
+            <div class="projects-grid">
+                <article class="project-card glass reveal">
+                    <div class="card-image">
+                        <img src="p1.avif" alt="OmniTrade AI Dashboard" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-number">01</div>
+                        <h3 class="card-title">OmniTrade AI</h3>
+                        <p class="card-desc">A distributed trading dashboard utilising temporal neural networks and multi-agent LLM reasoning, integrated with a FastAPI backend for real-time data streaming.</p>
+                        <div class="card-tags">
+                            <span class="tag glass">FastAPI</span><span class="tag glass">AI/ML</span><span class="tag glass">Python</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card glass reveal">
+                    <div class="card-image">
+                        <img src="p2.jpg" alt="Amazon Frontend Clone" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-number">02</div>
+                        <h3 class="card-title">Amazon Frontend Clone</h3>
+                        <p class="card-desc">A high-fidelity replica of the Amazon e-commerce interface showcasing complex responsive layouts, dynamic cart logic, and polished component architecture.</p>
+                        <div class="card-tags">
+                            <span class="tag glass">React.js</span><span class="tag glass">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="project-card glass reveal">
+                    <div class="card-image">
+                        <img src="p3.webp" alt="Coding Ninjas Replica" loading="lazy">
+                        <div class="card-overlay">
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-number">03</div>
+                        <h3 class="card-title">Coding Ninjas Replica</h3>
+                        <p class="card-desc">A meticulously crafted clone of the Coding Ninjas learning platform, focusing on modern UI design, interactive elements, and accessible component structure.</p>
+                        <div class="card-tags">
+                            <span class="tag glass">React.js</span><span class="tag glass">Tailwind CSS</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-tag glass">Let's Talk</span>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="section-sub">Have a project in mind? Drop me a message and I'll get back to you swiftly.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <div class="contact-card glass">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email Me</h4>
+                            <p>General &amp; business inquiries</p>
+                            <a href="mailto:dasrupam942@gmail.com">dasrupam942@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-card glass">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>West Bengal, India</p>
+                        </div>
+                    </div>
+                    <div class="contact-card glass">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Response Time</h4>
+                            <p>Usually within 24 hours</p>
+                        </div>
+                    </div>
+                    <div class="social-row">
+                        <span class="social-label">Find me on</span>
+                        <div class="social-btns">
+                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="social-btn glass" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                            <a href="https://linkedin.com/in/upam-das-aab111" target="_blank" rel="noopener noreferrer" class="social-btn glass" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form-wrap glass reveal">
+                    <form id="contactForm" novalidate>
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" class="glass-input" placeholder="John Doe" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" class="glass-input" placeholder="john@example.com" required autocomplete="email">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject" class="glass-input" placeholder="Project Collaboration">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" class="glass-input" rows="5" placeholder="Tell me about your project..." required></textarea>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">
+                            <span id="btnText">Send Message</span>
+                            <i id="btnIcon" class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer glass">
+        <div class="footer-inner">
+            <a href="#home" class="footer-logo">RD<span>.</span></a>
+            <p class="footer-copy">Designed &amp; built with <i class="fas fa-heart footer-heart"></i> by Rupam Das &copy; 2026</p>
+            <div class="footer-socials">
+                <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/upam-das-aab111" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:dasrupam942@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <a href="#home" id="backToTop" class="back-to-top glass" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+--------------------------------------------------------------------------------
+2. STYLE.CSS (Frosted Glassmorphism Tokens & Fluid Layout)
+--------------------------------------------------------------------------------
+
+/* ═══════════════════════════════════════════════
+   DESIGN TOKENS & GLASSMORPHISM SETUP
+═══════════════════════════════════════════════ */
+:root {
+    /* Glass Colors */
+    --glass-bg: rgba(255, 255, 255, 0.45);
+    --glass-bg-hover: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --glass-border-hover: rgba(255, 255, 255, 0.95);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    --glass-shadow-hover: 0 14px 40px 0 rgba(31, 38, 135, 0.12);
+    --glass-blur: blur(16px);
+    -webkit-glass-blur: blur(16px);
+
+    /* Text & Accents */
+    --clr-primary: #4f46e5;
+    --clr-accent: #06b6d4;
+    --clr-grad: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+
+    --clr-text: #0f172a;
+    --clr-text-muted: #475569;
+    --clr-text-light: #64748b;
+    --clr-white: #ffffff;
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-full: 9999px;
+
+    --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'Fira Code', monospace;
+}
+
+/* ═══════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+body {
+    font-family: var(--font);
+    background: #f1f5f9;
+    color: var(--clr-text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* Glass Utility */
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Cursor Glow */
+.cursor-glow {
+    position: fixed;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    transition: transform 0.1s ease-out;
+}
+
+/* ═══════════════════════════════════════════════
+   AMBIENT BACKGROUND FLUID BLOBS
+═══════════════════════════════════════════════ */
+.ambient-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+    background: linear-gradient(135deg, #eef2ff 0%, #f0fdfa 50%, #f8fafc 100%);
+}
+
+.ambient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    animation: drift 18s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    width: 500px;
+    height: 500px;
+    background: #c7d2fe;
+    top: -100px;
+    left: -100px;
+}
+
+.blob-2 {
+    width: 450px;
+    height: 450px;
+    background: #bae6fd;
+    bottom: 5%;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    width: 380px;
+    height: 380px;
+    background: #ddd6fe;
+    top: 40%;
+    left: 30%;
+    animation-delay: -9s;
+}
+
+.blob-4 {
+    width: 300px;
+    height: 300px;
+    background: #fed7aa;
+    bottom: -50px;
+    left: 10%;
+    animation-delay: -12s;
+    opacity: 0.35;
+}
+
+@keyframes drift {
+    0%   { transform: translate(0, 0) scale(1); }
+    50%  { transform: translate(60px, 40px) scale(1.1); }
+    100% { transform: translate(-40px, 80px) scale(0.95); }
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL (Spring Motion)
+═══════════════════════════════════════════════ */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+/* Container */
+.container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.gradient-text {
+    background: var(--clr-grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ═══════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: var(--radius-full);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    font-family: var(--font);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+.btn-sm { padding: 9px 22px; font-size: 0.84rem; }
+.btn-full { width: 100%; justify-content: center; }
+
+.btn-primary {
+    background: var(--clr-grad);
+    color: var(--clr-white);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.4);
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    color: var(--clr-text);
+}
+.btn-glass:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+/* ═══════════════════════════════════════════════
+   FLOATING NAVBAR
+═══════════════════════════════════════════════ */
+#navbar {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 0 24px;
+    transition: var(--transition);
+}
+
+.nav-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    border-radius: var(--radius-full);
+}
+
+.nav-logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.nav-logo span { color: var(--clr-primary); }
+
+.nav-links {
+    display: flex;
+    gap: 6px;
+    margin-left: auto;
+    margin-right: 20px;
+}
+
+.nav-link {
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--clr-text-muted);
+    transition: var(--transition);
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--clr-primary);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.menu-toggle span {
+    width: 22px;
+    height: 2px;
+    background: var(--clr-text);
+    border-radius: 2px;
+    transition: var(--transition);
+}
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 140px 24px 80px;
+    position: relative;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 64px;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.badge-dot {
+    width: 8px; height: 8px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.hero-heading {
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.typed-wrapper {
+    font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+    color: var(--clr-text-muted);
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-mono);
+}
+
+#typed { color: var(--clr-primary); }
+
+.hero-sub {
+    font-size: 1.05rem;
+    color: var(--clr-text-muted);
+    max-width: 500px;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 36px;
+}
+
+.hero-stats {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 28px;
+    border-radius: var(--radius-lg);
+}
+
+.stat-num {
+    display: block;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--clr-text);
+}
+.stat-label { font-size: 0.72rem; color: var(--clr-text-light); text-transform: uppercase; font-weight: 600; }
+.stat-divider { width: 1px; height: 36px; background: rgba(0, 0, 0, 0.08); }
+
+/* Photo Ring */
+.hero-photo {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.photo-ring {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    padding: 10px;
+    animation: float 5s ease-in-out infinite alternate;
+}
+
+.photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+@keyframes float {
+    0%   { transform: translateY(0px); }
+    100% { transform: translateY(-14px); }
+}
+
+.float-badge {
+    position: absolute;
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: var(--glass-shadow);
+}
+.float-badge i { color: var(--clr-primary); }
+.float-tl { top: 10%; left: 0%; animation: floatBadge 4s ease-in-out infinite alternate; }
+.float-tr { top: 15%; right: 0%; animation: floatBadge 4s ease-in-out infinite alternate 1s; }
+.float-br { bottom: 10%; right: 5%; animation: floatBadge 4s ease-in-out infinite alternate 2s; }
+
+@keyframes floatBadge {
+    0%   { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    width: 32px;
+    height: 52px;
+    border-radius: var(--radius-full);
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+}
+.scroll-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--clr-primary);
+    border-radius: 50%;
+    animation: scrollAnimation 2s infinite;
+}
+
+@keyframes scrollAnimation {
+    0%   { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(18px); opacity: 0; }
+}
+
+/* ═══════════════════════════════════════════════
+   SECTIONS GENERAL
+═══════════════════════════════════════════════ */
+.section { padding: 90px 0; }
+
+.section-header {
+    text-align: center;
+    margin-bottom: 56px;
+}
+
+.section-tag {
+    display: inline-block;
+    padding: 6px 16px;
+    border-radius: var(--radius-full);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.section-sub {
+    font-size: 1rem;
+    color: var(--clr-text-muted);
+}
+
+/* ═══════════════════════════════════════════════
+   ABOUT & TIMELINE
+═══════════════════════════════════════════════ */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.about-bio {
+    padding: 36px;
+    border-radius: var(--radius-lg);
+}
+
+.about-text {
+    margin-bottom: 16px;
+    color: var(--clr-text-muted);
+}
+.about-text strong { color: var(--clr-text); }
+
+.about-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.chip {
+    padding: 8px 16px;
+    border-radius: var(--radius-full);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--clr-text);
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 18px;
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    transition: var(--transition);
+}
+
+.timeline-item:hover {
+    transform: translateX(4px);
+    background: var(--glass-bg-hover);
+}
+
+.timeline-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background: var(--clr-grad);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.timeline-meta {
+    font-size: 0.8rem;
+    color: var(--clr-primary);
+    font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════
+   SKILLS
+═══════════════════════════════════════════════ */
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 40px;
+}
+
+.skill-category {
+    padding: 32px;
+    border-radius: var(--radius-lg);
+}
+
+.skill-cat-title {
+    margin-bottom: 24px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.skill-bars { display: flex; flex-direction: column; gap: 20px; }
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.bar-track {
+    height: 8px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--clr-grad);
+    border-radius: var(--radius-full);
+    transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tools-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.tool-pill {
+    padding: 10px 20px;
+    border-radius: var(--radius-full);
+    font-size: 0.86rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.tool-pill:hover {
+    transform: translateY(-3px);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+}
+
+/* ═══════════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════════ */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.project-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    background: var(--glass-bg-hover);
+    box-shadow: var(--glass-shadow-hover);
+}
+
+.card-image {
+    position: relative;
+    height: 210px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.project-card:hover .card-image img { transform: scale(1.05); }
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.project-card:hover .card-overlay { opacity: 1; }
+
+.overlay-btn {
+    padding: 10px 22px;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--clr-text);
+}
+
+.card-body {
+    padding: 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-number {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--clr-primary);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.card-title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 0.88rem;
+    color: var(--clr-text-muted);
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+}
+
+/* ═══════════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════════ */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.contact-card {
+    padding: 24px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.contact-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    background: var(--clr-grad);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.contact-card a {
+    color: var(--clr-primary);
+    font-weight: 600;
+}
+
+.social-btns {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.social-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-text);
+    transition: var(--transition);
+}
+
+.social-btn:hover {
+    transform: translateY(-4px);
+    background: var(--clr-grad);
+    color: white;
+}
+
+.contact-form-wrap {
+    padding: 40px;
+    border-radius: var(--radius-lg);
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--clr-text-muted);
+    margin-bottom: 8px;
+}
+
+.glass-input {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(8px);
+    font-family: var(--font);
+    font-size: 0.9rem;
+    color: var(--clr-text);
+    outline: none;
+    transition: var(--transition);
+}
+
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: var(--clr-primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+/* ═══════════════════════════════════════════════
+   FOOTER & BACK TO TOP
+═══════════════════════════════════════════════ */
+.footer {
+    margin-top: 60px;
+    padding: 30px 24px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-bottom: none;
+}
+
+.footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.footer-logo { font-size: 1.3rem; font-weight: 800; }
+.footer-logo span { color: var(--clr-primary); }
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-text);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    z-index: 900;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+    color: var(--clr-primary);
+}
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE LAYOUT
+═══════════════════════════════════════════════ */
+@media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-text { display: flex; flex-direction: column; align-items: center; }
+    .hero-actions { justify-content: center; }
+    .about-grid, .skills-grid, .projects-grid, .contact-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .menu-toggle { display: flex; }
+    .mobile-menu {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mob-link { font-size: 1.8rem; font-weight: 700; }
+}
+
+--------------------------------------------------------------------------------
+3. SCRIPT.JS (Spring Physics, Magnetic Buttons & Mouse Tracker)
+--------------------------------------------------------------------------------
+
+/* ═══════════════════════════════════════════════
+   PORTFOLIO MOTION & INTERACTION SCRIPT
+═══════════════════════════════════════════════ */
+
+// 1. Mouse Follower Glow
+const cursorGlow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', (e) => {
+    if (cursorGlow) {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+    }
+});
+
+// 2. Magnetic Buttons Effect
+const magneticElements = document.querySelectorAll('.btn, .nav-inner, .photo-ring');
+magneticElements.forEach(el => {
+    el.addEventListener('mousemove', (e) => {
+        const rect = el.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        el.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+    });
+
+    el.addEventListener('mouseleave', () => {
+        el.style.transform = 'translate(0px, 0px)';
+    });
+});
+
+// 3. Scroll Navbar & Back to Top Indicator
+const navbar = document.getElementById('navbar');
+const backToTop = document.getElementById('backToTop');
+
+window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 400);
+    highlightNavLink();
+});
+
+function highlightNavLink() {
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-link');
+    let current = '';
+
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 150) {
+            current = section.getAttribute('id');
+        }
+    });
+
+    links.forEach(link => {
+        link.classList.toggle('active', link.dataset.section === current);
+    });
+}
+
+// 4. Mobile Menu Toggle
+const menuToggle = document.getElementById('menuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobLinks = document.querySelectorAll('.mob-link');
+
+if (menuToggle && mobileMenu) {
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+    });
+    mobLinks.forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+}
+
+// 5. Scroll Reveal Observer (Staggered Spring Physics)
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('active');
+            observer.unobserve(entry.target);
+        });
+    },
+    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+);
+revealEls.forEach(el => revealObserver.observe(el));
+
+// 6. Skill Bar Filling Animation
+const barFills = document.querySelectorAll('.bar-fill');
+const barObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const bar = entry.target;
+            const width = bar.dataset.width || '0';
+            bar.style.width = width + '%';
+            observer.unobserve(bar);
+        });
+    },
+    { threshold: 0.2 }
+);
+barFills.forEach(bar => barObserver.observe(bar));
+
+// 7. Dynamic Typing Effect
+const phrases = [
+    'Beautiful UIs.',
+    'React Apps.',
+    'FastAPI Backends.',
+    'Next.js Experiences.',
+    'Clean Code.',
+];
+let phraseIndex = 0;
+let charIndex = 0;
+let isDeleting = false;
+const typedEl = document.getElementById('typed');
+
+function typeLoop() {
+    if (!typedEl) return;
+    const currentPhrase = phrases[phraseIndex];
+
+    if (isDeleting) {
+        typedEl.textContent = currentPhrase.slice(0, charIndex--);
+    } else {
+        typedEl.textContent = currentPhrase.slice(0, charIndex++);
+    }
+
+    let speed = isDeleting ? 40 : 80;
+
+    if (!isDeleting && charIndex > currentPhrase.length) {
+        isDeleting = true;
+        speed = 2000;
+    } else if (isDeleting && charIndex < 0) {
+        isDeleting = false;
+        charIndex = 0;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        speed = 300;
+    }
+
+    setTimeout(typeLoop, speed);
+}
+typeLoop();
+
+// 8. Contact Form Interaction
+const contactForm = document.getElementById('contactForm');
+const submitBtn   = document.getElementById('submitBtn');
+const btnText     = document.getElementById('btnText');
+const btnIcon     = document.getElementById('btnIcon');
+
+if (contactForm) {
+    contactForm.addEventListener('submit', e => {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        btnText.textContent = 'Sending…';
+        btnIcon.className = 'fas fa-spinner fa-spin';
+
+        setTimeout(() => {
+            btnText.textContent = 'Message Sent!';
+            btnIcon.className = 'fas fa-check';
+            submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            contactForm.reset();
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                btnText.textContent = 'Send Message';
+                btnIcon.className = 'fas fa-paper-plane';
+                submitBtn.style.background = '';
+            }, 3000);
+        }, 1200);
+    });
+}
