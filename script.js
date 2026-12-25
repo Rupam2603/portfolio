@@ -123,7 +123,7 @@ function restart() {
     label(i);
   });
   statusEl.textContent = 'Your move.';
-  countEl.textContent = '';
+  countEl.textContent = 'You are X and you go first.';
 }
 
 levelButtons.forEach((button) => button.addEventListener('click', () => {
@@ -139,34 +139,26 @@ restart();
    and hands it to the visitor's own email app. It never claims to have sent. */
 const EMAIL = 'dasrupam942@gmail.com';
 const form = document.getElementById('contactForm');
+const message = form.elements.message;
 const formStatus = document.getElementById('formStatus');
 const copyButton = document.getElementById('copy');
 
-function check(input) {
-  const missing = !input.value.trim();
-  input.setAttribute('aria-invalid', String(missing));
-  document.getElementById(`${input.id}-error`).hidden = !missing;
-  return !missing;
-}
-
-const required = [form.elements.name, form.elements.message];
-required.forEach((input) => input.addEventListener('input', () => {
-  if (input.getAttribute('aria-invalid') === 'true') check(input);
-}));
-
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  const invalid = required.filter((input) => !check(input));
-  if (invalid.length) {
-    formStatus.textContent = '';
-    invalid[0].focus();
+  const text = message.value.trim();
+  message.setAttribute('aria-invalid', String(!text));
+  if (!text) {
+    formStatus.textContent = 'Write a few words about the project first.';
+    message.focus();
     return;
   }
-  const name = form.elements.name.value.trim();
-  const subject = form.elements.subject.value.trim() || `Message from ${name}`;
-  const body = `${form.elements.message.value.trim()}\n\n${name}`;
-  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  formStatus.textContent = 'Your email app should open with the message ready to send. If it does not, copy the address and write to me directly.';
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Project enquiry')}&body=${encodeURIComponent(text)}`;
+  formStatus.textContent = 'Your email app should open with this message. If it does not, use the address below.';
+});
+message.addEventListener('input', () => {
+  if (message.getAttribute('aria-invalid') !== 'true') return;
+  message.setAttribute('aria-invalid', 'false');
+  formStatus.textContent = '';
 });
 
 if (navigator.clipboard) {
@@ -174,10 +166,36 @@ if (navigator.clipboard) {
   copyButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(EMAIL);
-      copyButton.textContent = 'Address copied';
+      copyButton.textContent = 'Copied';
     } catch {
-      copyButton.textContent = 'Could not copy, select it instead';
+      copyButton.textContent = 'Could not copy';
     }
-    setTimeout(() => { copyButton.textContent = 'Copy address'; }, 2500);
+    setTimeout(() => { copyButton.textContent = 'Copy'; }, 2500);
   });
 }
+
+/* Phone menu: close after choosing a link, on Escape, or on a tap outside */
+const menu = document.querySelector('.menu');
+menu.addEventListener('click', (event) => { if (event.target.closest('a')) menu.open = false; });
+document.addEventListener('click', (event) => { if (!menu.contains(event.target)) menu.open = false; });
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !menu.open) return;
+  menu.open = false;
+  menu.querySelector('summary').focus();
+});
+
+/* The light in the opening grid follows a mouse */
+const hero = document.querySelector('.hero');
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0;
+hero.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'mouse' || calm.matches || frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    const box = hero.getBoundingClientRect();
+    hero.style.setProperty('--x', `${event.clientX - box.left}px`);
+    hero.style.setProperty('--y', `${event.clientY - box.top}px`);
+    hero.classList.add('lit');
+  });
+});
+hero.addEventListener('pointerleave', () => hero.classList.remove('lit'));
