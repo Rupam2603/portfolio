@@ -1,370 +1,193 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Rupam Das – Front-End Developer specialising in React, Next.js and FastAPI.">
-    <title>Rupam Das | Front-End Developer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rupam Das, front-end developer</title>
+  <meta name="description" content="Rupam Das is a front-end developer and IT student in West Bengal, India. React, Next.js and FastAPI projects, with real screenshots and a game you can play.">
+  <meta name="theme-color" content="#62666f">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Rupam Das, front-end developer">
+  <meta property="og:description" content="I design, build and wire up web apps. See the work, then try to beat my tic-tac-toe.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rupam Das",
+    "jobTitle": "Front-end developer",
+    "email": "mailto:dasrupam942@gmail.com",
+    "address": { "@type": "PostalAddress", "addressRegion": "West Bengal", "addressCountry": "IN" },
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "MCKV Institute of Engineering" },
+    "knowsAbout": ["React", "Next.js", "FastAPI", "Python", "Tailwind CSS", "UI design"],
+    "sameAs": ["https://github.com/Rupam2603", "https://linkedin.com/in/upam-das-aab111"]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- AMBIENT BACKGROUND GLOW (Animated behind the glass) -->
-    <div class="ambient-bg">
-        <div class="ambient-blob blob-1"></div>
-        <div class="ambient-blob blob-2"></div>
-        <div class="ambient-blob blob-3"></div>
-        <div class="ambient-blob blob-4"></div>
-    </div>
-
-    <!-- CURSOR FOLLOWER -->
-    <div class="cursor-glow" id="cursorGlow"></div>
-
-    <!-- FLOATING GLASS NAVBAR -->
-    <nav id="navbar">
-        <div class="nav-inner glass">
-            <a href="#home" class="nav-logo">RD<span>.</span></a>
-            <ul class="nav-links">
-                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-                <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-                <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-            </ul>
-            <a href="mailto:dasrupam942@gmail.com" class="btn btn-sm btn-primary">Hire Me</a>
-            <button id="menuToggle" class="menu-toggle" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
+  <header class="hero" id="home">
+    <nav class="nav container" aria-label="Main">
+      <a class="wordmark" href="#home">Rupam Das</a>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#play">Game</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
-
-    <!-- Mobile Menu -->
-    <div id="mobileMenu" class="mobile-menu glass">
-        <ul>
-            <li><a href="#home" class="mob-link">Home</a></li>
-            <li><a href="#about" class="mob-link">About</a></li>
-            <li><a href="#skills" class="mob-link">Skills</a></li>
-            <li><a href="#projects" class="mob-link">Projects</a></li>
-            <li><a href="#contact" class="mob-link">Contact</a></li>
-        </ul>
+    <div class="hero-body container">
+      <div class="hero-text">
+        <h1>I design, build and wire up web apps</h1>
+        <p class="lede">Front-end developer and IT student in West Bengal, open to freelance work and new roles.</p>
+        <div class="actions">
+          <a class="button" href="#work">See my work</a>
+          <a class="text-link" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <img class="portrait" src="assets/rupam-1254.webp" srcset="assets/rupam-720.webp 720w, assets/rupam-1254.webp 1254w" sizes="(max-width: 60rem) 100vw, 720px" width="1254" height="1254" alt="Portrait of Rupam Das in a navy jacket and white shirt" fetchpriority="high">
     </div>
+  </header>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero">
-        <div class="hero-inner">
-            <div class="hero-text reveal">
-                <div class="hero-badge glass">
-                    <span class="badge-dot"></span>
-                    Available for Freelance
-                </div>
-                <h1 class="hero-heading">
-                    Hi, I'm <span class="gradient-text">Rupam Das</span><br>
-                    <span class="typed-wrapper">I build <span id="typed"></span><span class="cursor-blink">|</span></span>
-                </h1>
-                <p class="hero-sub">
-                    Front-End Developer &amp; UI/UX enthusiast crafting high-performance, pixel-perfect web experiences with React, Next.js, and FastAPI.
-                </p>
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">View My Work <i class="fas fa-arrow-right"></i></a>
-                    <a href="#contact" class="btn btn-glass">Get In Touch</a>
-                </div>
-                <div class="hero-stats glass">
-                    <div class="stat"><span class="stat-num">3+</span><span class="stat-label">Projects</span></div>
-                    <div class="stat-divider"></div>
-                    <div class="stat"><span class="stat-num">1+</span><span class="stat-label">Year Coding</span></div>
-                    <div class="stat-divider"></div>
-                    <div class="stat"><span class="stat-num">2</span><span class="stat-label">Internships</span></div>
-                </div>
-            </div>
-            <div class="hero-photo reveal">
-                <div class="photo-ring glass">
-                    <img src="Me.jpeg" alt="Rupam Das" class="photo-img">
-                </div>
-                <div class="float-badge float-tl glass"><i class="fab fa-react"></i> React</div>
-                <div class="float-badge float-tr glass"><i class="fab fa-python"></i> FastAPI</div>
-                <div class="float-badge float-br glass"><i class="fas fa-paint-brush"></i> UI/UX</div>
-            </div>
+  <main id="main">
+    <section class="omni" id="work" aria-labelledby="omni-title">
+      <div class="container">
+        <div class="omni-top">
+          <div class="omni-head">
+            <h2 id="omni-title">OmniTrade AI watches live markets and trades on paper</h2>
+            <p>I built the whole path, from the price feed to the button. Nobody risks real money: every order is simulated.</p>
+            <a class="text-link" href="https://github.com/Rupam2603/trading_ana">OmniTrade code on GitHub</a>
+          </div>
+          <ol class="pipeline">
+            <li><h3>Collect</h3><p>A Python pipeline gathers prices and news sentiment and posts them to the API.</p></li>
+            <li><h3>Decide</h3><p>FastAPI combines technical indicators, order flow and a PyTorch model into a signal.</p></li>
+            <li><h3>Show</h3><p>A Next.js dashboard receives each signal over a WebSocket and sizes the trade.</p></li>
+          </ol>
         </div>
-        <a href="#about" class="scroll-indicator glass" aria-label="Scroll down">
-            <div class="scroll-dot"></div>
-        </a>
+        <figure>
+          <img src="assets/omnitrade.webp" width="2136" height="810" loading="lazy" alt="OmniTrade AI dashboard with instrument search, risk to reward slider, prediction cards and a swing trade checklist">
+          <figcaption>The actual dashboard, captured with the market feed off, so prices show as dashes.</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag glass">Who I Am</span>
-                <h2 class="section-title">About Me</h2>
-                <p class="section-sub">A glimpse into my background, journey, and passion.</p>
-            </div>
-            <div class="about-grid">
-                <div class="about-bio glass reveal">
-                    <p class="about-text">I'm an <strong>Information Technology student</strong> at MCKV Institute of Engineering with a deep passion for crafting beautiful, high-performance web applications. I bridge the gap between <strong>aesthetics and functionality</strong>, drawing on my background in graphic design and branding.</p>
-                    <p class="about-text">Whether architecting a distributed trading dashboard or building seamless e-commerce experiences, I obsess over clean, scalable code and exceptional user experiences.</p>
-                    <div class="about-chips">
-                        <span class="chip glass"><i class="fas fa-map-marker-alt"></i> West Bengal, India</span>
-                        <span class="chip glass"><i class="fas fa-graduation-cap"></i> B.Tech IT &bull; 2023&ndash;2027</span>
-                        <span class="chip glass"><i class="fas fa-briefcase"></i> Open to Opportunities</span>
-                    </div>
-                </div>
-                <div class="timeline reveal">
-                    <div class="timeline-item glass">
-                        <div class="timeline-icon"><i class="fas fa-briefcase"></i></div>
-                        <div class="timeline-body">
-                            <h4>Front-End Developer Intern</h4>
-                            <span class="timeline-meta">QSkill &bull; Apr 2026 &ndash; May 2026</span>
-                            <p>Developed and maintained responsive user interfaces, collaborating on modern web application features in a remote-first environment.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item glass">
-                        <div class="timeline-icon"><i class="fas fa-pen-nib"></i></div>
-                        <div class="timeline-body">
-                            <h4>Founder &amp; Designer</h4>
-                            <span class="timeline-meta">Aarambh &ndash; The Beginnings &bull; Jan 2026 &ndash; Present</span>
-                            <p>Led visual identity, event management branding, and digital content creation from the ground up.</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item glass">
-                        <div class="timeline-icon"><i class="fas fa-university"></i></div>
-                        <div class="timeline-body">
-                            <h4>B.Tech &ndash; Information Technology</h4>
-                            <span class="timeline-meta">MCKV Institute of Engineering &bull; 2023 &ndash; 2027</span>
-                            <p>Core focus on software engineering, data structures, and modern web technologies.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="store" aria-labelledby="store-title">
+      <figure class="store-shot">
+        <img src="assets/storefront.webp" width="2160" height="870" loading="lazy" alt="Amazon.in clone home page with search, category filter, language switch, account menu, cart and a deals carousel">
+      </figure>
+      <div class="container store-text">
+        <h2 id="store-title">An Amazon clone with its own API</h2>
+        <div class="store-notes">
+          <p>Search, filters, wishlist, coupons, cart and sign-in all talk to a server I wrote. If the database is offline, it switches to local files and keeps running.</p>
+          <dl class="stack">
+            <div><dt>Front end</dt><dd>HTML, CSS, JavaScript</dd></div>
+            <div><dt>Server</dt><dd>Node, Express, MongoDB</dd></div>
+            <div><dt>Payments</dt><dd>Razorpay integration</dd></div>
+          </dl>
         </div>
+      </div>
     </section>
 
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag glass">What I Know</span>
-                <h2 class="section-title">Skills &amp; Tools</h2>
-                <p class="section-sub">Technologies I use to bring ideas to life.</p>
-            </div>
-            <div class="skills-grid">
-                <div class="skill-category glass reveal">
-                    <h3 class="skill-cat-title"><i class="fas fa-code"></i> Frontend</h3>
-                    <div class="skill-bars">
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>React.js</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>Next.js</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>Tailwind CSS</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>JavaScript (ES6+)</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category glass reveal">
-                    <h3 class="skill-cat-title"><i class="fas fa-server"></i> Backend &amp; Tools</h3>
-                    <div class="skill-bars">
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>FastAPI</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>Python</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>Git &amp; GitHub</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>Claude Code</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>Gemini CLI</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                        <div class="skill-bar-item">
-                            <div class="skill-info"><span>UI/UX &amp; Figma</span></div>
-                            <div class="bar-track"><div class="bar-fill" data-width="100"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="tools-row reveal">
-                <span class="tool-pill glass"><i class="fab fa-html5"></i> HTML5</span>
-                <span class="tool-pill glass"><i class="fab fa-css3-alt"></i> CSS3</span>
-                <span class="tool-pill glass"><i class="fab fa-js"></i> JavaScript</span>
-                <span class="tool-pill glass"><i class="fab fa-react"></i> React</span>
-                <span class="tool-pill glass"><i class="fab fa-python"></i> Python</span>
-                <span class="tool-pill glass"><i class="fab fa-git-alt"></i> Git</span>
-                <span class="tool-pill glass"><i class="fas fa-terminal"></i> Claude Code</span>
-                <span class="tool-pill glass"><i class="fas fa-robot"></i> Gemini CLI</span>
-                <span class="tool-pill glass"><i class="fab fa-figma"></i> Figma</span>
-                <span class="tool-pill glass"><i class="fas fa-database"></i> REST APIs</span>
-            </div>
+    <section class="play" id="play" aria-labelledby="play-title">
+      <div class="container play-grid">
+        <div class="play-text">
+          <h2 id="play-title">Try to beat my tic&#8209;tac&#8209;toe</h2>
+          <p>You are X and you go first. On Impossible, the computer plays out every ending before it moves, so a draw is the best you can get.</p>
+          <div class="levels" role="group" aria-label="Difficulty">
+            <button type="button" data-level="impossible" aria-pressed="true">Impossible</button>
+            <button type="button" data-level="easy" aria-pressed="false">Easy</button>
+          </div>
+          <p class="game-status" id="status" role="status">Your move.</p>
+          <p class="game-count" id="count"></p>
+          <button class="button" type="button" id="restart">Start again</button>
+          <noscript><p>The game needs JavaScript. Turn it on to play.</p></noscript>
         </div>
+        <div class="board" id="board" role="group" aria-label="Tic-tac-toe board"></div>
+      </div>
     </section>
 
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag glass">What I've Built</span>
-                <h2 class="section-title">Featured Projects</h2>
-                <p class="section-sub">A selection of my best work &mdash; each built with care and attention to detail.</p>
-            </div>
-            <div class="projects-grid">
-                <article class="project-card glass reveal">
-                    <div class="card-image">
-                        <img src="p1.avif" alt="OmniTrade AI Dashboard" loading="lazy">
-                        <div class="card-overlay">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="card-number">01</div>
-                        <h3 class="card-title">OmniTrade AI</h3>
-                        <p class="card-desc">A distributed trading dashboard utilising temporal neural networks and multi-agent LLM reasoning, integrated with a FastAPI backend for real-time data streaming.</p>
-                        <div class="card-tags">
-                            <span class="tag glass">FastAPI</span><span class="tag glass">AI/ML</span><span class="tag glass">Python</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-card glass reveal">
-                    <div class="card-image">
-                        <img src="p2.jpg" alt="Amazon Frontend Clone" loading="lazy">
-                        <div class="card-overlay">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="card-number">02</div>
-                        <h3 class="card-title">Amazon Frontend Clone</h3>
-                        <p class="card-desc">A high-fidelity replica of the Amazon e-commerce interface showcasing complex responsive layouts, dynamic cart logic, and polished component architecture.</p>
-                        <div class="card-tags">
-                            <span class="tag glass">React.js</span><span class="tag glass">Tailwind CSS</span>
-                        </div>
-                    </div>
-                </article>
-                <article class="project-card glass reveal">
-                    <div class="card-image">
-                        <img src="p3.webp" alt="Coding Ninjas Replica" loading="lazy">
-                        <div class="card-overlay">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="overlay-btn glass"><i class="fab fa-github"></i> Code</a>
-                        </div>
-                    </div>
-                    <div class="card-body">
-                        <div class="card-number">03</div>
-                        <h3 class="card-title">Coding Ninjas Replica</h3>
-                        <p class="card-desc">A meticulously crafted clone of the Coding Ninjas learning platform, focusing on modern UI design, interactive elements, and accessible component structure.</p>
-                        <div class="card-tags">
-                            <span class="tag glass">React.js</span><span class="tag glass">Tailwind CSS</span>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
+    <section class="small" aria-labelledby="small-title">
+      <div class="container">
+        <h2 id="small-title">Smaller builds</h2>
+        <ul class="builds">
+          <li><h3>Coding Ninjas home page</h3><p>The header and opening screen of the course site, rebuilt as components.</p><span>React, Tailwind CSS</span></li>
+          <li><h3>Stopwatch</h3><p>Start, pause and record laps to a hundredth of a second.</p><span>JavaScript</span></li>
+          <li><h3><a href="https://github.com/Rupam2603/nav_menu">Navigation menu</a></h3><p>A menu bar that changes style once you scroll down the page.</p><span>HTML, CSS, JavaScript</span></li>
+        </ul>
+        <a class="text-link" href="https://github.com/Rupam2603">All my repositories on GitHub</a>
+      </div>
     </section>
 
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="section">
-        <div class="container">
-            <div class="section-header reveal">
-                <span class="section-tag glass">Let's Talk</span>
-                <h2 class="section-title">Get In Touch</h2>
-                <p class="section-sub">Have a project in mind? Drop me a message and I'll get back to you swiftly.</p>
-            </div>
-            <div class="contact-grid">
-                <div class="contact-info reveal">
-                    <div class="contact-card glass">
-                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
-                        <div>
-                            <h4>Email Me</h4>
-                            <p>General &amp; business inquiries</p>
-                            <a href="mailto:dasrupam942@gmail.com">dasrupam942@gmail.com</a>
-                        </div>
-                    </div>
-                    <div class="contact-card glass">
-                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
-                        <div>
-                            <h4>Location</h4>
-                            <p>West Bengal, India</p>
-                        </div>
-                    </div>
-                    <div class="contact-card glass">
-                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
-                        <div>
-                            <h4>Response Time</h4>
-                            <p>Usually within 24 hours</p>
-                        </div>
-                    </div>
-                    <div class="social-row">
-                        <span class="social-label">Find me on</span>
-                        <div class="social-btns">
-                            <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" class="social-btn glass" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                            <a href="https://linkedin.com/in/upam-das-aab111" target="_blank" rel="noopener noreferrer" class="social-btn glass" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        </div>
-                    </div>
-                </div>
-                <div class="contact-form-wrap glass reveal">
-                    <form id="contactForm" novalidate>
-                        <div class="form-group">
-                            <label for="name">Your Name</label>
-                            <input type="text" id="name" name="name" class="glass-input" placeholder="John Doe" required autocomplete="name">
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Your Email</label>
-                            <input type="email" id="email" name="email" class="glass-input" placeholder="john@example.com" required autocomplete="email">
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" name="subject" class="glass-input" placeholder="Project Collaboration">
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" name="message" class="glass-input" rows="5" placeholder="Tell me about your project..." required></textarea>
-                        </div>
-                        <button type="submit" id="submitBtn" class="btn btn-primary btn-full">
-                            <span id="btnText">Send Message</span>
-                            <i id="btnIcon" class="fas fa-paper-plane"></i>
-                        </button>
-                    </form>
-                </div>
-            </div>
+    <section class="experience" id="experience" aria-labelledby="exp-title">
+      <div class="container exp-grid">
+        <div class="exp-head">
+          <h2 id="exp-title">I bring a design background to code</h2>
+          <p>I am in the final year of an IT degree and have worked in graphic design and branding. I care how a screen looks and how it holds up.</p>
         </div>
+        <ol class="timeline">
+          <li><p class="when">April to May 2026</p><div><h3>Front-end developer intern, QSkill</h3><p>Built and maintained responsive interfaces with a remote team.</p></div></li>
+          <li><p class="when">January 2026 to now</p><div><h3>Founder and designer, Aarambh: The Beginnings</h3><p>Lead the visual identity, event branding and digital content.</p></div></li>
+          <li><p class="when">2023 to 2027</p><div><h3>B.Tech in Information Technology</h3><p>MCKV Institute of Engineering. Software engineering, data structures and web technologies.</p></div></li>
+        </ol>
+      </div>
     </section>
 
-    <!-- FOOTER -->
-    <footer class="footer glass">
-        <div class="footer-inner">
-            <a href="#home" class="footer-logo">RD<span>.</span></a>
-            <p class="footer-copy">Designed &amp; built with <i class="fas fa-heart footer-heart"></i> by Rupam Das &copy; 2026</p>
-            <div class="footer-socials">
-                <a href="https://github.com/Rupam2603" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://linkedin.com/in/upam-das-aab111" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="mailto:dasrupam942@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            </div>
+    <section class="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <h2 id="skills-title">What I work with</h2>
+        <dl class="skill-list">
+          <div><dt>Interface</dt><dd>React, Next.js, Tailwind CSS, JavaScript, HTML, CSS</dd></div>
+          <div><dt>Server</dt><dd>Python, FastAPI, Express, REST APIs</dd></div>
+          <div><dt>Design</dt><dd>Figma, UI and UX, branding</dd></div>
+          <div><dt>Workflow</dt><dd>Git, GitHub, Claude Code, Gemini CLI</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-text">
+          <h2 id="contact-title">Tell me what you need built</h2>
+          <p>I usually reply within a day.</p>
+          <a class="email" href="mailto:dasrupam942@gmail.com">dasrupam942@gmail.com</a>
+          <button class="text-link" type="button" id="copy" hidden>Copy address</button>
         </div>
-    </footer>
+        <form id="contactForm" action="mailto:dasrupam942@gmail.com" method="post" enctype="text/plain" novalidate>
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+            <p class="error" id="name-error" hidden>Add your name so I know who is writing.</p>
+          </div>
+          <div class="field">
+            <label for="subject">Subject (optional)</label>
+            <input id="subject" name="subject" type="text">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+            <p class="error" id="message-error" hidden>Write a line or two about the project.</p>
+          </div>
+          <button class="button" type="submit">Open in my email app</button>
+          <p class="form-status" id="formStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
 
-    <!-- BACK TO TOP -->
-    <a href="#home" id="backToTop" class="back-to-top glass" aria-label="Back to top">
-        <i class="fas fa-chevron-up"></i>
-    </a>
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>Rupam Das, West Bengal, 2026</p>
+      <ul>
+        <li><a href="https://github.com/Rupam2603">GitHub</a></li>
+        <li><a href="https://linkedin.com/in/upam-das-aab111">LinkedIn</a></li>
+        <li><a href="#home">Back to top</a></li>
+      </ul>
+    </div>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
-

@@ -1,164 +1,183 @@
-/* ═══════════════════════════════════════════════
-   PORTFOLIO MOTION & INTERACTION SCRIPT
-═══════════════════════════════════════════════ */
-
-// 1. Mouse Follower Glow
-const cursorGlow = document.getElementById('cursorGlow');
-document.addEventListener('mousemove', (e) => {
-    if (cursorGlow) {
-        cursorGlow.style.left = `${e.clientX}px`;
-        cursorGlow.style.top = `${e.clientY}px`;
-    }
-});
-
-// 2. Magnetic Buttons Effect
-const magneticElements = document.querySelectorAll('.btn, .nav-inner, .photo-ring');
-magneticElements.forEach(el => {
-    el.addEventListener('mousemove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
-        el.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
-    });
-
-    el.addEventListener('mouseleave', () => {
-        el.style.transform = 'translate(0px, 0px)';
-    });
-});
-
-// 3. Scroll Navbar & Back to Top Indicator
-const navbar = document.getElementById('navbar');
-const backToTop = document.getElementById('backToTop');
-
-window.addEventListener('scroll', () => {
-    backToTop.classList.toggle('visible', window.scrollY > 400);
-    highlightNavLink();
-});
-
-function highlightNavLink() {
-    const sections = document.querySelectorAll('section[id]');
-    const links = document.querySelectorAll('.nav-link');
-    let current = '';
-
-    sections.forEach(section => {
-        if (window.scrollY >= section.offsetTop - 150) {
-            current = section.getAttribute('id');
-        }
-    });
-
-    links.forEach(link => {
-        link.classList.toggle('active', link.dataset.section === current);
-    });
-}
-
-// 4. Mobile Menu Toggle
-const menuToggle = document.getElementById('menuToggle');
-const mobileMenu = document.getElementById('mobileMenu');
-const mobLinks = document.querySelectorAll('.mob-link');
-
-if (menuToggle && mobileMenu) {
-    menuToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('open');
-    });
-    mobLinks.forEach(link => {
-        link.addEventListener('click', () => mobileMenu.classList.remove('open'));
-    });
-}
-
-// 5. Scroll Reveal Observer (Staggered Spring Physics)
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver(
-    (entries, observer) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('active');
-            observer.unobserve(entry.target);
-        });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-);
-revealEls.forEach(el => revealObserver.observe(el));
-
-// 6. Skill Bar Filling Animation
-const barFills = document.querySelectorAll('.bar-fill');
-const barObserver = new IntersectionObserver(
-    (entries, observer) => {
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const bar = entry.target;
-            const width = bar.dataset.width || '0';
-            bar.style.width = width + '%';
-            observer.unobserve(bar);
-        });
-    },
-    { threshold: 0.2 }
-);
-barFills.forEach(bar => barObserver.observe(bar));
-
-// 7. Dynamic Typing Effect
-const phrases = [
-    'Beautiful UIs.',
-    'React Apps.',
-    'FastAPI Backends.',
-    'Next.js Experiences.',
-    'Clean Code.',
+/* Tic-tac-toe
+   The opponent is the minimax search from my tic-tac-toe project,
+   with a counter added so the page can show how much it checked. */
+const LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8],
+  [0, 3, 6], [1, 4, 7], [2, 5, 8],
+  [0, 4, 8], [2, 4, 6],
 ];
-let phraseIndex = 0;
-let charIndex = 0;
-let isDeleting = false;
-const typedEl = document.getElementById('typed');
+const THINK_MS = 450;
+const MARKS = {
+  X: '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 24 76 76M76 24 24 76"/></svg>',
+  O: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="28"/></svg>',
+};
 
-function typeLoop() {
-    if (!typedEl) return;
-    const currentPhrase = phrases[phraseIndex];
+const boardEl = document.getElementById('board');
+const statusEl = document.getElementById('status');
+const countEl = document.getElementById('count');
+const levelButtons = document.querySelectorAll('[data-level]');
 
-    if (isDeleting) {
-        typedEl.textContent = currentPhrase.slice(0, charIndex--);
-    } else {
-        typedEl.textContent = currentPhrase.slice(0, charIndex++);
-    }
+let board = Array(9).fill(null);
+let level = 'impossible';
+let playing = true;
+let thinking = null; // timer id while the computer is "thinking"
+let checked = 0;
 
-    let speed = isDeleting ? 40 : 80;
+const cells = board.map((_, i) => {
+  const cell = document.createElement('button');
+  cell.type = 'button';
+  cell.className = 'cell';
+  cell.addEventListener('click', () => {
+    if (!playing || thinking || board[i]) return;
+    move(i, 'X');
+    if (playing) reply();
+  });
+  boardEl.append(cell);
+  return cell;
+});
 
-    if (!isDeleting && charIndex > currentPhrase.length) {
-        isDeleting = true;
-        speed = 2000;
-    } else if (isDeleting && charIndex < 0) {
-        isDeleting = false;
-        charIndex = 0;
-        phraseIndex = (phraseIndex + 1) % phrases.length;
-        speed = 300;
-    }
-
-    setTimeout(typeLoop, speed);
+function label(i) {
+  const place = `Row ${Math.floor(i / 3) + 1}, column ${(i % 3) + 1}`;
+  cells[i].setAttribute('aria-label', `${place}, ${board[i] || 'empty'}`);
 }
-typeLoop();
 
-// 8. Contact Form Interaction
-const contactForm = document.getElementById('contactForm');
-const submitBtn   = document.getElementById('submitBtn');
-const btnText     = document.getElementById('btnText');
-const btnIcon     = document.getElementById('btnIcon');
+function result(state) {
+  const line = LINES.find(([a, b, c]) => state[a] && state[a] === state[b] && state[a] === state[c]);
+  if (line) return { winner: state[line[0]], line };
+  return state.includes(null) ? null : { winner: null, line: [] };
+}
 
-if (contactForm) {
-    contactForm.addEventListener('submit', e => {
-        e.preventDefault();
-        submitBtn.disabled = true;
-        btnText.textContent = 'Sending…';
-        btnIcon.className = 'fas fa-spinner fa-spin';
+function move(i, player) {
+  board[i] = player;
+  cells[i].innerHTML = MARKS[player];
+  cells[i].setAttribute('aria-disabled', 'true');
+  label(i);
 
-        setTimeout(() => {
-            btnText.textContent = 'Message Sent!';
-            btnIcon.className = 'fas fa-check';
-            submitBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-            contactForm.reset();
+  const end = result(board);
+  if (!end) return;
+  playing = false;
+  end.line.forEach((n) => cells[n].classList.add('won'));
+  cells.forEach((cell) => cell.setAttribute('aria-disabled', 'true'));
+  if (end.winner === 'X') statusEl.textContent = 'You win.';
+  else if (end.winner === 'O') statusEl.textContent = 'The computer wins.';
+  else statusEl.textContent = level === 'impossible' ? 'A draw. That is as good as it gets.' : 'A draw.';
+}
 
-            setTimeout(() => {
-                submitBtn.disabled = false;
-                btnText.textContent = 'Send Message';
-                btnIcon.className = 'fas fa-paper-plane';
-                submitBtn.style.background = '';
-            }, 3000);
-        }, 1200);
-    });
+function reply() {
+  statusEl.textContent = 'Thinking…';
+  thinking = setTimeout(() => {
+    thinking = null;
+    if (level === 'easy') {
+      const free = board.flatMap((v, i) => (v ? [] : i));
+      move(free[Math.floor(Math.random() * free.length)], 'O');
+    } else {
+      checked = 0;
+      const best = bestMove();
+      countEl.textContent = `It checked ${checked.toLocaleString('en')} ${checked === 1 ? 'position' : 'positions'} for that move.`;
+      move(best, 'O');
+    }
+    if (playing) statusEl.textContent = 'Your move.';
+  }, THINK_MS);
+}
+
+function bestMove() {
+  let bestScore = -Infinity;
+  let best = null;
+  for (let i = 0; i < 9; i++) {
+    if (board[i]) continue;
+    board[i] = 'O';
+    const score = minimax(board, 0, false);
+    board[i] = null;
+    if (score > bestScore) { bestScore = score; best = i; }
+  }
+  return best;
+}
+
+function minimax(state, depth, maximizing) {
+  checked++;
+  const end = result(state);
+  if (end) {
+    if (!end.winner) return 0;
+    return end.winner === 'O' ? 10 - depth : depth - 10; // prefer quick wins, slow losses
+  }
+  let best = maximizing ? -Infinity : Infinity;
+  for (let i = 0; i < 9; i++) {
+    if (state[i]) continue;
+    state[i] = maximizing ? 'O' : 'X';
+    const score = minimax(state, depth + 1, !maximizing);
+    state[i] = null;
+    best = maximizing ? Math.max(best, score) : Math.min(best, score);
+  }
+  return best;
+}
+
+function restart() {
+  clearTimeout(thinking);
+  thinking = null;
+  board = Array(9).fill(null);
+  playing = true;
+  cells.forEach((cell, i) => {
+    cell.innerHTML = '';
+    cell.className = 'cell';
+    cell.removeAttribute('aria-disabled');
+    label(i);
+  });
+  statusEl.textContent = 'Your move.';
+  countEl.textContent = '';
+}
+
+levelButtons.forEach((button) => button.addEventListener('click', () => {
+  level = button.dataset.level;
+  levelButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+  restart();
+}));
+document.getElementById('restart').addEventListener('click', restart);
+restart();
+
+/* Contact
+   This is a static site with no mail server, so the form writes the email
+   and hands it to the visitor's own email app. It never claims to have sent. */
+const EMAIL = 'dasrupam942@gmail.com';
+const form = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+const copyButton = document.getElementById('copy');
+
+function check(input) {
+  const missing = !input.value.trim();
+  input.setAttribute('aria-invalid', String(missing));
+  document.getElementById(`${input.id}-error`).hidden = !missing;
+  return !missing;
+}
+
+const required = [form.elements.name, form.elements.message];
+required.forEach((input) => input.addEventListener('input', () => {
+  if (input.getAttribute('aria-invalid') === 'true') check(input);
+}));
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const invalid = required.filter((input) => !check(input));
+  if (invalid.length) {
+    formStatus.textContent = '';
+    invalid[0].focus();
+    return;
+  }
+  const name = form.elements.name.value.trim();
+  const subject = form.elements.subject.value.trim() || `Message from ${name}`;
+  const body = `${form.elements.message.value.trim()}\n\n${name}`;
+  window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  formStatus.textContent = 'Your email app should open with the message ready to send. If it does not, copy the address and write to me directly.';
+});
+
+if (navigator.clipboard) {
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      copyButton.textContent = 'Address copied';
+    } catch {
+      copyButton.textContent = 'Could not copy, select it instead';
+    }
+    setTimeout(() => { copyButton.textContent = 'Copy address'; }, 2500);
+  });
 }
